@@ -193,6 +193,7 @@ char g_dir[MAX_PATH];
 FILETIME g_iniTime = {};
 DWORD g_lastIniCheck = 0;
 bool g_pruneStates = false;  // set by LoadConfig: the next bark puts back delays of keys no longer listed
+bool g_barksHooked = false;  // the bark addresses checked out and +0x5C is hooked
 
 void LoadConfig() {
     g_cfg.hunter = GetPrivateProfileIntA("MAIN", "Hunter", 1, g_ini) != 0;
@@ -216,6 +217,8 @@ void LoadConfig() {
     IniTime(&g_iniTime);
     g_pruneStates = true;
 }
+
+void ApplyBarkSettings();
 
 void LogConfig(const char* what) {
     Log("%s: Hunter=%d Infiltration=%d StartVoice=%d ModeBanner=%d StartReport=%d AreaReports=%d "
@@ -245,6 +248,7 @@ void MaybeReload() {
     if (!IniTime(&t) || CompareFileTime(&t, &g_iniTime) == 0) return;
     LoadConfig();
     LogConfig("INI reloaded");
+    ApplyBarkSettings();
 }
 
 inline int& I32(BYTE* p, DWORD off) { return *reinterpret_cast<int*>(p + off); }
@@ -446,24 +450,97 @@ float Scaled(float vanilla) {
     return f <= 0.0f ? kNever : vanilla / f;
 }
 
-// A float the plugin rescales. The game rewrites these (level load, barks.xml load); a value that differs
-// from the one last written is taken as the new vanilla value.
+// Vanilla values per map and field, kept across levels. A save or checkpoint holds the level timers as
+// this mod wrote them; when one is loaded, a value this mod wrote for that map (any frequency) is not
+// taken as a new vanilla value. Map = FName of LevelInfo's top outer.
+constexpr DWORD OBJ_Outer = 0x18;
+constexpr DWORD OBJ_Name = 0x20;
+constexpr float kSuspect = 1.0e5f;  // longer than any vanilla delay: only frequency 0 writes this
+
+struct Known {
+    DWORD map, id;
+    bool has;
+    float vanilla;
+    float wrote[6];
+    int next;
+};
+Known g_known[256];
+int g_nKnown = 0, g_knownEvict = 0;
+DWORD g_map = 0;
+
+DWORD MapId(BYTE* li) {
+    __try {
+        BYTE* o = *reinterpret_cast<BYTE**>(li + OBJ_Outer);
+        for (int i = 0; o && i < 8; ++i) {
+            BYTE* up = *reinterpret_cast<BYTE**>(o + OBJ_Outer);
+            if (!up) return U32(o, OBJ_Name);
+            o = up;
+        }
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+    }
+    return 0;
+}
+
+DWORD Fnv(const char* s) {
+    DWORD h = 2166136261u;
+    for (; *s; ++s) h = (h ^ static_cast<BYTE>(*s)) * 16777619u;
+    return h;
+}
+
+Known* FindKnown(DWORD id) {
+    for (int i = 0; i < g_nKnown; ++i)
+        if (g_known[i].map == g_map && g_known[i].id == id) return &g_known[i];
+    Known* k = g_nKnown < static_cast<int>(_countof(g_known)) ? &g_known[g_nKnown++]
+                                                                : &g_known[g_knownEvict++ % _countof(g_known)];
+    *k = Known{};
+    k->map = g_map;
+    k->id = id;
+    return k;
+}
+
+bool Wrote(const Known& k, float v) {
+    for (float w : k.wrote)
+        if (w != 0.0f && w == v) return true;
+    return false;
+}
+
+// A float the plugin rescales. The game rewrites these (level load, barks.xml load, save load).
 struct ScaledField {
     void* owner = nullptr;
     float vanilla = 0.0f;
     float written = 0.0f;
+    bool ok = false;  // vanilla known
 };
 
 // Returns true when the vanilla value or the target changed.
-bool Rescale(ScaledField& s, BYTE* owner, DWORD off) {
+bool Rescale(ScaledField& s, BYTE* owner, DWORD off, const char* name) {
     float& v = F32(owner, off);
+    Known* k = FindKnown(Fnv(name));
     bool fresh = s.owner != owner || v != s.written;
     if (fresh) {
         s.owner = owner;
-        s.vanilla = v;
+        s.ok = true;
+        if (k->has && (Wrote(*k, v) || v >= kSuspect)) {
+            s.vanilla = k->vanilla;  // written by this mod, brought back by a save
+        } else if (v >= kSuspect) {
+            s.ok = false;  // a save made at frequency 0, vanilla never seen: left alone
+            s.written = v;
+            Log("%s: %.0f s from a save, vanilla unknown on this map; left as is", name, v);
+            return false;
+        } else {
+            s.vanilla = v;
+            k->has = true;
+            k->vanilla = v;
+            memset(k->wrote, 0, sizeof(k->wrote));
+        }
     }
+    if (!s.ok) return false;
     float want = Scaled(s.vanilla);
     if (v != want) v = want;
+    if (!Wrote(*k, want)) {
+        k->wrote[k->next] = want;
+        k->next = (k->next + 1) % static_cast<int>(_countof(k->wrote));
+    }
     bool changed = fresh || want != s.written;
     s.written = want;
     return changed;
@@ -474,8 +551,8 @@ ScaledField g_insultGap, g_voluntaryGap;
 void SyncLevelTimers() {
     BYTE* eli = reinterpret_cast<GetELIFn>(FN_GetELI)();
     if (!eli) return;
-    bool a = Rescale(g_insultGap, eli, ELI_InsultGap);
-    bool b = Rescale(g_voluntaryGap, eli, ELI_VoluntaryGap);
+    bool a = Rescale(g_insultGap, eli, ELI_InsultGap, "ELI insult gap");
+    bool b = Rescale(g_voluntaryGap, eli, ELI_VoluntaryGap, "ELI unprompted-line gap");
     if (a || b)
         Log("Level timers: insult gap %.1f -> %.1f s, unprompted-line gap %.1f -> %.1f s", g_insultGap.vanilla,
             g_insultGap.written, g_voluntaryGap.vanilla, g_voluntaryGap.written);
@@ -499,27 +576,25 @@ BYTE* FindState(const char* name) {
 void DropState(int i, const char* why) {
     StateEntry& e = g_states[i];
     BYTE* st = FindState(e.name);
-    if (st && st == e.f.owner && F32(st, STATE_Delay) == e.f.written && e.f.written != e.f.vanilla) {
+    if (st && e.f.ok && st == e.f.owner && F32(st, STATE_Delay) == e.f.written && e.f.written != e.f.vanilla) {
         F32(st, STATE_Delay) = e.f.vanilla;
         Log("Bark %s: delay %.1f -> %.1f s (%s)", e.name, e.f.written, e.f.vanilla, why);
     }
     g_states[i] = g_states[--g_numStates];
 }
 
-// A new level (another LevelInfo, or the level's time started over): the table's state pointers may be
-// stale. Every entry is put back to vanilla (where the state still holds the value written here) and
-// dropped; the next request of each key rescales it again from the value the game has then.
-BYTE* g_stateLevel = nullptr;
-float g_stateTime = 0.0f;
+// A new level (map load, another LevelInfo, or the level's time went back): the table's state pointers
+// may be stale. Every entry is put back to vanilla (where the state still holds the value written here)
+// and dropped; the next request of each key rescales it again from the value the game has then.
+scc::LevelWatch g_stateWatch;
 
 void ForgetStatesOnNewLevel() {
     BYTE* li = reinterpret_cast<GetELIFn>(FN_GetLevelInfo)();
     if (!li) return;
-    float t = F32(li, LI_TimeSeconds);
-    bool fresh = li != g_stateLevel || t < g_stateTime;
-    g_stateLevel = li;
-    g_stateTime = t;
-    if (!fresh || !g_numStates) return;
+    if (!g_stateWatch.Changed(li, F32(li, LI_TimeSeconds))) return;
+    g_map = MapId(li);
+    g_insultGap.owner = g_voluntaryGap.owner = nullptr;  // re-read: a same-address ELI may hold new values
+    if (!g_numStates) return;
     Log("New level: %d bark delays put back and forgotten", g_numStates);
     for (int i = g_numStates - 1; i >= 0; --i) DropState(i, "new level");
     g_evict = 0;
@@ -547,7 +622,29 @@ void RescaleState(const char* name) {
         *e = StateEntry{};
         strncpy_s(e->name, name, _TRUNCATE);
     }
-    if (Rescale(e->f, st, STATE_Delay)) Log("Bark %s: delay %.1f -> %.1f s", e->name, e->f.vanilla, e->f.written);
+    if (Rescale(e->f, st, STATE_Delay, e->name)) Log("Bark %s: delay %.1f -> %.1f s", e->name, e->f.vanilla, e->f.written);
+}
+
+// After a frequency change: every state already in the table follows it now, not at its next request.
+void RescaleTable() {
+    for (int i = 0; i < g_numStates; ++i) {
+        StateEntry& e = g_states[i];
+        BYTE* st = FindState(e.name);
+        if (st && Rescale(e.f, st, STATE_Delay, e.name))
+            Log("Bark %s: delay %.1f -> %.1f s", e.name, e.f.vanilla, e.f.written);
+    }
+}
+
+// Applies the bark settings now (after a reload); game thread.
+void ApplyBarkSettings() {
+    if (!g_barksHooked) return;
+    __try {
+        ForgetStatesOnNewLevel();
+        SyncLevelTimers();
+        if (g_pruneStates) PruneStates();
+        RescaleTable();
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+    }
 }
 
 // The request names the base state; story maps also have ST-xxx_ / _ST-xxx variants (mgr+0xB8 holds the prefix).
@@ -576,6 +673,9 @@ void LogMuted(const char* key, int cls, int why) {
     lastTick = now;
     Log("Bark %s (class %d) muted: %s", key, cls, kMuteWhy[why]);
 }
+
+// What bark manager +0x5C held before the hook: the game's Request, or a hook another mod put there.
+BarkFn g_barkNext = reinterpret_cast<BarkFn>(FN_BarkRequest);
 
 int __fastcall Hook_BarkRequest(BYTE* mgr, void* edx, BYTE* pawn, FStr key, int a5, int a6, int a7, int a8, int a9) {
     int mute = 0;  // index into kMuteWhy
@@ -616,7 +716,7 @@ int __fastcall Hook_BarkRequest(BYTE* mgr, void* edx, BYTE* pawn, FStr key, int 
         LogMuted(k, cls, mute);
         return 0;
     }
-    int r = reinterpret_cast<BarkFn>(FN_BarkRequest)(mgr, edx, pawn, key, a5, a6, a7, a8, a9);
+    int r = g_barkNext(mgr, edx, pawn, key, a5, a6, a7, a8, a9);
     if (g_cfg.logBarks && k[0]) Log("Bark %s (class %d) %s", k, cls, r ? "played" : "refused by the game");
     return r;
 }
@@ -625,6 +725,7 @@ int __fastcall Hook_BarkRequest(BYTE* mgr, void* edx, BYTE* pawn, FStr key, int 
 // Install
 // ---------------------------------------------------------------------------------------------
 bool PatchSlot(DWORD vt, DWORD slot, DWORD expected, void* repl) {
+    scc::PatchLock lock;
     auto p = reinterpret_cast<DWORD*>(vt + slot);
     if (*p != expected) {
         Log("vtable %08lX+%lX holds %08lX, expected %08lX", vt, slot, *p, expected);
@@ -678,10 +779,28 @@ bool InstallVoice() {
                      reinterpret_cast<void*>(&Hook_StealthStartBark));
 }
 
-// Voice bark part.
+// A function in a loaded module other than the exe (a hook another mod put in a slot).
+bool InOtherModule(DWORD fn) {
+    HMODULE owner = nullptr;
+    return GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                              reinterpret_cast<LPCSTR>(fn), &owner) &&
+           owner && owner != GetModuleHandleA(nullptr);
+}
+
+// Voice bark part. Chains whatever +0x5C holds (the game's Request or another mod's hook), in any load order.
 bool InstallBarks() {
     if (!SigsOk(kBarkSigs, sizeof(kBarkSigs) / sizeof(kBarkSigs[0]))) return false;
-    return PatchSlot(VT_BarkManager, SLOT_BarkRequest, FN_BarkRequest, reinterpret_cast<void*>(&Hook_BarkRequest));
+    scc::PatchLock lock;
+    DWORD cur = Slot(VT_BarkManager, SLOT_BarkRequest);
+    if (cur == reinterpret_cast<DWORD>(&Hook_BarkRequest)) return true;
+    if (cur != FN_BarkRequest && !InOtherModule(cur)) {
+        Log("Bark manager +0x5C holds %08lX, expected %08lX", cur, FN_BarkRequest);
+        return false;
+    }
+    g_barkNext = reinterpret_cast<BarkFn>(cur);
+    if (!PatchSlot(VT_BarkManager, SLOT_BarkRequest, cur, reinterpret_cast<void*>(&Hook_BarkRequest))) return false;
+    if (cur != FN_BarkRequest) Log("Bark manager +0x5C: chained in front of a hook another mod put there (%08lX)", cur);
+    return true;
 }
 
 // Mode banner / tutorial part.
@@ -702,12 +821,13 @@ bool InstallTutorials() {
 
 // Re-reads this mod's INI and applies every setting that can change while the game runs.
 // Called by Conviction.Sync on the game thread, outside a running co-op match. Returns 1.
-// Every hook checks g_cfg when it runs; bark delays / level timers follow the new frequency at the next bark
-// (and keys taken out of EnemyBarkKeys get their vanilla delay back then).
+// Every hook checks g_cfg when it runs; bark delays and level timers follow the new frequency at once
+// (and keys taken out of EnemyBarkKeys get their vanilla delay back).
 extern "C" __declspec(dllexport) int __cdecl ConvictionReload() {
     if (!g_ini[0]) return 1;  // not running in Conviction_game.exe
     LoadConfig();
     LogConfig("Settings reloaded (Conviction.Sync)");
+    ApplyBarkSettings();
     return 1;
 }
 
@@ -735,7 +855,9 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
                            : "Mode banner hook NOT installed (signature mismatch)");
     Log(InstallReports() ? "Report panel hooks installed (FlashHudHunter Reset +0xC4, Gather +0xD8)"
                          : "Report panel hooks NOT installed (signature mismatch)");
-    Log(InstallBarks() ? "Voice bark hook installed (bark manager +0x5C)"
-                       : "Voice bark hook NOT installed (signature mismatch)");
+    scc::InstallLevelGen();
+    g_barksHooked = InstallBarks();
+    Log(g_barksHooked ? "Voice bark hook installed (bark manager +0x5C)"
+                      : "Voice bark hook NOT installed (signature mismatch)");
     return TRUE;
 }
