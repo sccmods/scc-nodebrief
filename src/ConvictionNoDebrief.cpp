@@ -24,7 +24,7 @@
 //   any other value is a real "area cleared" debrief.
 // The plugin wraps Reset and Gather and, for the reports it hides, makes Update see no change
 // (hud+0x9C = hud+0x98). HUD only: nothing in the simulation changes, so co-op peers may differ.
-// ConvictionNoKill replaces slot +0xD4 of the same vtable; this plugin uses +0xC4 and +0xD8, so both coexist.
+// Only slots +0xC4 and +0xD8 are replaced; the rest of the vtable is left to the game and other mods.
 // Every address is checked against its expected bytes first; on any mismatch nothing is patched.
 
 #define WIN32_LEAN_AND_MEAN
