@@ -13,7 +13,6 @@ da=STEMMER & BANNERE
 ru=ГОЛОСА И НАДПИСИ
 uk=ГОЛОСИ Й НАПИСИ
 zh=语音与横幅
-ar=الأصوات واللافتات
 
 en=Turn off match voices, banners and stats panels.
 fr=Coupe les voix, bannières et panneaux de stats des parties.
@@ -27,7 +26,6 @@ da=Slå rundestemmer, bannere og statistikpaneler fra.
 ru=Отключает голоса, надписи и панели статистики в матче.
 uk=Вимикає голоси, написи й панелі статистики матчу.
 zh=关闭对局语音、横幅和统计面板。
-ar=إيقاف أصوات المباراة واللافتات ولوحات الإحصاءات.
 
 en=NORMAL GAME
 fr=JEU NORMAL
@@ -41,7 +39,6 @@ da=NORMALT SPIL
 ru=ОБЫЧНАЯ ИГРА
 uk=ЗВИЧАЙНА ГРА
 zh=原版游戏
-ar=اللعبة الأصلية
 
 en=Every voice, banner and panel.
 fr=Toutes les voix, bannières et panneaux.
@@ -55,7 +52,6 @@ da=Alle stemmer, bannere og paneler.
 ru=Все голоса, надписи и панели.
 uk=Усі голоси, написи й панелі.
 zh=保留所有语音、横幅和面板。
-ar=كل الأصوات واللافتات واللوحات.
 
 en=QUICK START
 fr=DÉPART RAPIDE
@@ -69,7 +65,6 @@ da=HURTIG START
 ru=БЫСТРЫЙ СТАРТ
 uk=ШВИДКИЙ СТАРТ
 zh=快速开始
-ar=بدء سريع
 
 en=Matches start without intro, banner or stats.
 fr=Les parties commencent sans intro, bannière ni stats.
@@ -83,7 +78,6 @@ da=Runder starter uden intro, banner eller statistik.
 ru=Матчи начинаются без вступления, надписи и статистики.
 uk=Матчі починаються без вступу, напису й статистики.
 zh=对局开始时没有开场语音、横幅或统计。
-ar=تبدأ المباريات بلا مقدمة أو لافتة أو إحصاءات.
 
 en=MINIMAL
 fr=MINIMAL
@@ -97,7 +91,6 @@ da=MINIMAL
 ru=МИНИМУМ
 uk=МІНІМУМ
 zh=极简
-ar=الحد الأدنى
 
 en=No team voices, banners or stats.
 fr=Ni voix d'équipe, ni bannières, ni stats.
@@ -111,7 +104,6 @@ da=Ingen holdstemmer, bannere eller statistik.
 ru=Без голосов команды, надписей и статистики.
 uk=Без голосів команди, написів і статистики.
 zh=无团队语音、横幅或统计。
-ar=بلا أصوات الفريق أو لافتات أو إحصاءات.
 
 en=MATCH START VOICE
 fr=VOIX DE DÉBUT DE PARTIE
@@ -125,7 +117,6 @@ da=STEMME VED RUNDESTART
 ru=ГОЛОС В НАЧАЛЕ МАТЧА
 uk=ГОЛОС НА СТАРТІ МАТЧУ
 zh=开局语音
-ar=صوت بدء المباراة
 
 en=The handler's spoken intro when a match starts.
 fr=L'intro parlée du coordinateur au début d'une partie.
@@ -139,7 +130,6 @@ da=Operatørens talte intro, når en runde starter.
 ru=Вступительная речь куратора в начале матча.
 uk=Голосовий вступ куратора на початку матчу.
 zh=对局开始时联络员的开场语音。
-ar=المقدمة الصوتية للمشرف عند بدء المباراة.
 
 en=MODE BANNER
 fr=BANNIÈRE DU MODE
@@ -153,7 +143,6 @@ da=SPILTYPEBANNER
 ru=НАЗВАНИЕ РЕЖИМА
 uk=НАЗВА РЕЖИМУ
 zh=模式横幅
-ar=لافتة الوضع
 
 en=The big mode text at the start of a match.
 fr=Le grand texte du mode au début d'une partie.
@@ -167,7 +156,6 @@ da=Den store tekst med spiltypen ved starten af en runde.
 ru=Крупное название режима в начале матча.
 uk=Велика назва режиму на початку матчу.
 zh=对局开始时的大号模式文字。
-ar=نص الوضع الكبير في بداية المباراة.
 
 en=START STATS PANEL
 fr=STATS DE DÉPART
@@ -181,7 +169,6 @@ da=STATISTIKPANEL VED START
 ru=СТАТИСТИКА В НАЧАЛЕ
 uk=СТАТИСТИКА НА СТАРТІ
 zh=开局统计面板
-ar=لوحة إحصاءات البدء
 
 en=The stats panel at start and after respawns.
 fr=Le panneau de stats au départ et après les réapparitions.
@@ -195,7 +182,6 @@ da=Statistikpanelet ved start og efter respawn.
 ru=Панель статистики в начале и после возрождения.
 uk=Панель статистики на старті й після відродження.
 zh=开局和重生后的统计面板。
-ar=لوحة الإحصاءات عند البدء وبعد إعادة الظهور.
 
 en=AREA STATS PANEL
 fr=STATS DE ZONE
@@ -209,7 +195,6 @@ da=OMRÅDESTATISTIK
 ru=СТАТИСТИКА ЗОНЫ
 uk=СТАТИСТИКА ЗОНИ
 zh=区域统计面板
-ar=لوحة إحصاءات المنطقة
 
 en=The stats panel after each cleared area.
 fr=Le panneau de stats après chaque zone nettoyée.
@@ -223,7 +208,6 @@ da=Statistikpanelet efter hvert ryddet område.
 ru=Панель статистики после каждой зачищенной зоны.
 uk=Панель статистики після кожної зачищеної зони.
 zh=每清理一个区域后的统计面板。
-ar=لوحة الإحصاءات بعد تطهير كل منطقة.
 
 en=HANDLER VOICES
 fr=VOIX DU COORDINATEUR
@@ -237,7 +221,6 @@ da=OPERATØRSTEMMER
 ru=ГОЛОС КУРАТОРА
 uk=ГОЛОС КУРАТОРА
 zh=联络员语音
-ar=أصوات المشرف
 
 en=Your handler talking during the match.
 fr=Votre coordinateur qui parle pendant la partie.
@@ -251,7 +234,6 @@ da=Din operatør, der taler under runden.
 ru=Реплики куратора во время матча.
 uk=Репліки куратора під час матчу.
 zh=对局中联络员的通话。
-ar=حديث مشرفك أثناء المباراة.
 
 en=ARCHER & KESTREL VOICES
 fr=VOIX D'ARCHER & KESTREL
@@ -265,7 +247,6 @@ da=STEMMER FRA ARCHER & KESTREL
 ru=ГОЛОСА ARCHER И KESTREL
 uk=ГОЛОСИ ARCHER І KESTREL
 zh=Archer 与 Kestrel 语音
-ar=أصوات Archer و Kestrel
 
 en=Archer and Kestrel talking (not cutscenes).
 fr=Archer et Kestrel qui parlent (hors cinématiques).
@@ -279,7 +260,6 @@ da=Archer og Kestrel, der taler (ikke mellemsekvenser).
 ru=Реплики Archer и Kestrel (кроме роликов).
 uk=Репліки Archer і Kestrel (не в заставках).
 zh=Archer 与 Kestrel 的对话（不含过场）。
-ar=حديث Archer و Kestrel (عدا المشاهد السينمائية).
 
 en=ENEMY TAUNTS
 fr=PROVOCATIONS ENNEMIES
@@ -293,7 +273,6 @@ da=FJENDERS PROVOKATIONER
 ru=НАСМЕШКИ ВРАГОВ
 uk=ГЛУЗУВАННЯ ВОРОГІВ
 zh=敌人嘲讽
-ar=استفزازات الأعداء
 
 en=How often enemies taunt and chatter. 1 = normal.
 fr=Fréquence des provocations et bavardages ennemis. 1 = normal.
@@ -307,7 +286,6 @@ da=Hvor ofte fjender provokerer og snakker. 1 = normal.
 ru=Как часто враги насмехаются и переговариваются. 1 = обычно.
 uk=Як часто вороги глузують і перемовляються. 1 = типово.
 zh=敌人嘲讽与闲聊的频率。1 = 正常。
-ar=عدد مرات استفزاز الأعداء وثرثرتهم. 1 = عادي.
 
 en=IN HUNTER
 fr=EN CHASSEUR
@@ -321,7 +299,6 @@ da=I JÆGER
 ru=В «ОХОТНИКЕ»
 uk=У РЕЖИМІ МИСЛИВЕЦЬ
 zh=猎人模式中
-ar=في الصياد
 
 en=Apply these settings in Hunter.
 fr=Applique ces réglages en Chasseur.
@@ -335,7 +312,6 @@ da=Anvend disse indstillinger i Jæger.
 ru=Применять эти настройки в «Охотнике».
 uk=Застосовувати ці налаштування в режимі Мисливець.
 zh=在猎人模式中应用这些设置。
-ar=تطبيق هذه الإعدادات في الصياد.
 
 en=IN INFILTRATION
 fr=EN INFILTRATION
@@ -349,7 +325,6 @@ da=I INFILTRATION
 ru=В «ПРОНИКНОВЕНИИ»
 uk=У РЕЖИМІ ПРОНИКНЕННЯ
 zh=渗透模式中
-ar=في التسلل
 
 en=Apply these settings in Infiltration.
 fr=Applique ces réglages en Infiltration.
@@ -363,4 +338,3 @@ da=Anvend disse indstillinger i Infiltration.
 ru=Применять эти настройки в «Проникновении».
 uk=Застосовувати ці налаштування в режимі Проникнення.
 zh=在渗透模式中应用这些设置。
-ar=تطبيق هذه الإعدادات في التسلل.
