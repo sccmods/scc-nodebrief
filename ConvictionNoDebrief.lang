@@ -1,0 +1,366 @@
+# ConvictionNoDebrief: the INI's ;@ text in every language the mod manager offers. UTF-8.
+# One group per English text (en=...), then each language. check-ini lists what is missing.
+
+en=VOICES & BANNERS
+fr=VOIX ET BANNIÈRES
+it=VOCI E BANNER
+de=STIMMEN & BANNER
+es=VOCES Y RÓTULOS
+nb=STEMMER OG BANNERE
+nl=STEMMEN & BANNERS
+sv=RÖSTER & BANDEROLLER
+da=STEMMER & BANNERE
+ru=ГОЛОСА И НАДПИСИ
+uk=ГОЛОСИ Й НАПИСИ
+zh=语音与横幅
+ar=الأصوات واللافتات
+
+en=Turn off match voices, banners and stats panels.
+fr=Coupe les voix, bannières et panneaux de stats des parties.
+it=Disattiva voci, banner e pannelli statistiche della partita.
+de=Match-Stimmen, Banner und Statistiktafeln abschalten.
+es=Desactiva las voces, rótulos y paneles de estadísticas de la partida.
+nb=Slå av kampstemmer, bannere og statistikkpaneler.
+nl=Zet stemmen, banners en statistiekpanelen van een potje uit.
+sv=Stäng av matchröster, banderoller och statistikpaneler.
+da=Slå rundestemmer, bannere og statistikpaneler fra.
+ru=Отключает голоса, надписи и панели статистики в матче.
+uk=Вимикає голоси, написи й панелі статистики матчу.
+zh=关闭对局语音、横幅和统计面板。
+ar=إيقاف أصوات المباراة واللافتات ولوحات الإحصاءات.
+
+en=NORMAL GAME
+fr=JEU NORMAL
+it=GIOCO NORMALE
+de=ORIGINAL
+es=JUEGO NORMAL
+nb=VANLIG SPILL
+nl=NORMALE GAME
+sv=VANLIGT SPEL
+da=NORMALT SPIL
+ru=ОБЫЧНАЯ ИГРА
+uk=ЗВИЧАЙНА ГРА
+zh=原版游戏
+ar=اللعبة الأصلية
+
+en=Every voice, banner and panel.
+fr=Toutes les voix, bannières et panneaux.
+it=Tutte le voci, i banner e i pannelli.
+de=Alle Stimmen, Banner und Tafeln.
+es=Todas las voces, rótulos y paneles.
+nb=Alle stemmer, bannere og paneler.
+nl=Elke stem, banner en elk paneel.
+sv=Alla röster, banderoller och paneler.
+da=Alle stemmer, bannere og paneler.
+ru=Все голоса, надписи и панели.
+uk=Усі голоси, написи й панелі.
+zh=保留所有语音、横幅和面板。
+ar=كل الأصوات واللافتات واللوحات.
+
+en=QUICK START
+fr=DÉPART RAPIDE
+it=AVVIO RAPIDO
+de=SCHNELLSTART
+es=INICIO RÁPIDO
+nb=HURTIGSTART
+nl=SNELSTART
+sv=SNABBSTART
+da=HURTIG START
+ru=БЫСТРЫЙ СТАРТ
+uk=ШВИДКИЙ СТАРТ
+zh=快速开始
+ar=بدء سريع
+
+en=Matches start without intro, banner or stats.
+fr=Les parties commencent sans intro, bannière ni stats.
+it=Le partite iniziano senza introduzione, banner o statistiche.
+de=Matches starten ohne Intro, Banner oder Statistik.
+es=Las partidas empiezan sin introducción, rótulo ni estadísticas.
+nb=Kampene starter uten intro, banner eller statistikk.
+nl=Potjes starten zonder intro, banner of statistieken.
+sv=Matcher startar utan intro, banderoll eller statistik.
+da=Runder starter uden intro, banner eller statistik.
+ru=Матчи начинаются без вступления, надписи и статистики.
+uk=Матчі починаються без вступу, напису й статистики.
+zh=对局开始时没有开场语音、横幅或统计。
+ar=تبدأ المباريات بلا مقدمة أو لافتة أو إحصاءات.
+
+en=MINIMAL
+fr=MINIMAL
+it=MINIMO
+de=MINIMAL
+es=MÍNIMO
+nb=MINIMAL
+nl=MINIMAAL
+sv=MINIMAL
+da=MINIMAL
+ru=МИНИМУМ
+uk=МІНІМУМ
+zh=极简
+ar=الحد الأدنى
+
+en=No team voices, banners or stats.
+fr=Ni voix d'équipe, ni bannières, ni stats.
+it=Niente voci della squadra, banner o statistiche.
+de=Keine Teamstimmen, Banner oder Statistik.
+es=Sin voces del equipo, rótulos ni estadísticas.
+nb=Ingen lagstemmer, bannere eller statistikk.
+nl=Geen teamstemmen, banners of statistieken.
+sv=Inga lagröster, banderoller eller statistik.
+da=Ingen holdstemmer, bannere eller statistik.
+ru=Без голосов команды, надписей и статистики.
+uk=Без голосів команди, написів і статистики.
+zh=无团队语音、横幅或统计。
+ar=بلا أصوات الفريق أو لافتات أو إحصاءات.
+
+en=MATCH START VOICE
+fr=VOIX DE DÉBUT DE PARTIE
+it=VOCE A INIZIO PARTITA
+de=STIMME BEIM MATCHSTART
+es=VOZ DE INICIO DE PARTIDA
+nb=STARTSTEMME
+nl=STEM BIJ START
+sv=RÖST VID MATCHSTART
+da=STEMME VED RUNDESTART
+ru=ГОЛОС В НАЧАЛЕ МАТЧА
+uk=ГОЛОС НА СТАРТІ МАТЧУ
+zh=开局语音
+ar=صوت بدء المباراة
+
+en=The handler's spoken intro when a match starts.
+fr=L'intro parlée du coordinateur au début d'une partie.
+it=L'introduzione parlata del coordinatore a inizio partita.
+de=Die gesprochene Einleitung der Einsatzleitung zu Matchbeginn.
+es=La introducción hablada del enlace al empezar una partida.
+nb=Kontaktpersonens innledning når en kamp starter.
+nl=De gesproken intro van je contactpersoon als een potje begint.
+sv=Befälets talade intro när en match börjar.
+da=Operatørens talte intro, når en runde starter.
+ru=Вступительная речь куратора в начале матча.
+uk=Голосовий вступ куратора на початку матчу.
+zh=对局开始时联络员的开场语音。
+ar=المقدمة الصوتية للمشرف عند بدء المباراة.
+
+en=MODE BANNER
+fr=BANNIÈRE DU MODE
+it=BANNER MODALITÀ
+de=MODUSBANNER
+es=RÓTULO DEL MODO
+nb=MODUSBANNER
+nl=MODUSBANNER
+sv=LÄGESBANDEROLL
+da=SPILTYPEBANNER
+ru=НАЗВАНИЕ РЕЖИМА
+uk=НАЗВА РЕЖИМУ
+zh=模式横幅
+ar=لافتة الوضع
+
+en=The big mode text at the start of a match.
+fr=Le grand texte du mode au début d'une partie.
+it=Il grande testo della modalità a inizio partita.
+de=Der große Modustext zu Beginn eines Matches.
+es=El texto grande del modo al empezar una partida.
+nb=Den store modusteksten ved starten av en kamp.
+nl=De grote modustekst aan het begin van een potje.
+sv=Den stora lägestexten i början av en match.
+da=Den store tekst med spiltypen ved starten af en runde.
+ru=Крупное название режима в начале матча.
+uk=Велика назва режиму на початку матчу.
+zh=对局开始时的大号模式文字。
+ar=نص الوضع الكبير في بداية المباراة.
+
+en=START STATS PANEL
+fr=STATS DE DÉPART
+it=STATISTICHE INIZIALI
+de=STATISTIK BEIM START
+es=ESTADÍSTICAS AL EMPEZAR
+nb=STATISTIKKPANEL VED START
+nl=STATISTIEKEN BIJ START
+sv=STATISTIK VID START
+da=STATISTIKPANEL VED START
+ru=СТАТИСТИКА В НАЧАЛЕ
+uk=СТАТИСТИКА НА СТАРТІ
+zh=开局统计面板
+ar=لوحة إحصاءات البدء
+
+en=The stats panel at start and after respawns.
+fr=Le panneau de stats au départ et après les réapparitions.
+it=Il pannello statistiche all'inizio e dopo ogni rientro in gioco.
+de=Die Statistiktafel beim Start und nach jedem Respawn.
+es=El panel de estadísticas al empezar y tras reaparecer.
+nb=Statistikkpanelet ved start og etter gjenfødelse.
+nl=Het statistiekpaneel bij de start en na respawns.
+sv=Statistikpanelen vid start och efter respawn.
+da=Statistikpanelet ved start og efter respawn.
+ru=Панель статистики в начале и после возрождения.
+uk=Панель статистики на старті й після відродження.
+zh=开局和重生后的统计面板。
+ar=لوحة الإحصاءات عند البدء وبعد إعادة الظهور.
+
+en=AREA STATS PANEL
+fr=STATS DE ZONE
+it=STATISTICHE AREA
+de=GEBIETSSTATISTIK
+es=ESTADÍSTICAS DE ZONA
+nb=STATISTIKKPANEL FOR OMRÅDE
+nl=STATISTIEKEN PER GEBIED
+sv=OMRÅDESSTATISTIK
+da=OMRÅDESTATISTIK
+ru=СТАТИСТИКА ЗОНЫ
+uk=СТАТИСТИКА ЗОНИ
+zh=区域统计面板
+ar=لوحة إحصاءات المنطقة
+
+en=The stats panel after each cleared area.
+fr=Le panneau de stats après chaque zone nettoyée.
+it=Il pannello statistiche dopo ogni area ripulita.
+de=Die Statistiktafel nach jedem gesäuberten Gebiet.
+es=El panel de estadísticas tras despejar cada zona.
+nb=Statistikkpanelet etter hvert klarerte område.
+nl=Het statistiekpaneel na elk vrijgemaakt gebied.
+sv=Statistikpanelen efter varje rensat område.
+da=Statistikpanelet efter hvert ryddet område.
+ru=Панель статистики после каждой зачищенной зоны.
+uk=Панель статистики після кожної зачищеної зони.
+zh=每清理一个区域后的统计面板。
+ar=لوحة الإحصاءات بعد تطهير كل منطقة.
+
+en=HANDLER VOICES
+fr=VOIX DU COORDINATEUR
+it=VOCI DEL COORDINATORE
+de=EINSATZLEITUNG
+es=VOCES DEL ENLACE
+nb=KONTAKTPERSONENS STEMME
+nl=STEMMEN CONTACTPERSOON
+sv=BEFÄLETS RÖST
+da=OPERATØRSTEMMER
+ru=ГОЛОС КУРАТОРА
+uk=ГОЛОС КУРАТОРА
+zh=联络员语音
+ar=أصوات المشرف
+
+en=Your handler talking during the match.
+fr=Votre coordinateur qui parle pendant la partie.
+it=Il coordinatore che parla durante la partita.
+de=Deine Einsatzleitung spricht während des Matches.
+es=Tu enlace hablando durante la partida.
+nb=Kontaktpersonen din som snakker under kampen.
+nl=Je contactpersoon die praat tijdens het potje.
+sv=Ditt befäl som pratar under matchen.
+da=Din operatør, der taler under runden.
+ru=Реплики куратора во время матча.
+uk=Репліки куратора під час матчу.
+zh=对局中联络员的通话。
+ar=حديث مشرفك أثناء المباراة.
+
+en=ARCHER & KESTREL VOICES
+fr=VOIX D'ARCHER & KESTREL
+it=VOCI DI ARCHER E KESTREL
+de=STIMMEN ARCHER & KESTREL
+es=VOCES DE ARCHER Y KESTREL
+nb=ARCHER- OG KESTREL-STEMMER
+nl=STEMMEN ARCHER & KESTREL
+sv=ARCHER- & KESTREL-RÖSTER
+da=STEMMER FRA ARCHER & KESTREL
+ru=ГОЛОСА ARCHER И KESTREL
+uk=ГОЛОСИ ARCHER І KESTREL
+zh=Archer 与 Kestrel 语音
+ar=أصوات Archer و Kestrel
+
+en=Archer and Kestrel talking (not cutscenes).
+fr=Archer et Kestrel qui parlent (hors cinématiques).
+it=Archer e Kestrel che parlano (non nei filmati).
+de=Archer und Kestrel sprechen (nicht in Zwischensequenzen).
+es=Archer y Kestrel hablando (no en cinemáticas).
+nb=Archer og Kestrel som snakker (ikke mellomsekvenser).
+nl=Archer en Kestrel die praten (geen tussenfilmpjes).
+sv=Archer och Kestrel som pratar (inte mellansekvenser).
+da=Archer og Kestrel, der taler (ikke mellemsekvenser).
+ru=Реплики Archer и Kestrel (кроме роликов).
+uk=Репліки Archer і Kestrel (не в заставках).
+zh=Archer 与 Kestrel 的对话（不含过场）。
+ar=حديث Archer و Kestrel (عدا المشاهد السينمائية).
+
+en=ENEMY TAUNTS
+fr=PROVOCATIONS ENNEMIES
+it=PROVOCAZIONI NEMICHE
+de=GEGNERSPRÜCHE
+es=PROVOCACIONES ENEMIGAS
+nb=FIENDENES HÅN
+nl=KRETEN VIJANDEN
+sv=FIENDERNAS GLIRINGAR
+da=FJENDERS PROVOKATIONER
+ru=НАСМЕШКИ ВРАГОВ
+uk=ГЛУЗУВАННЯ ВОРОГІВ
+zh=敌人嘲讽
+ar=استفزازات الأعداء
+
+en=How often enemies taunt and chatter. 1 = normal.
+fr=Fréquence des provocations et bavardages ennemis. 1 = normal.
+it=Quanto spesso i nemici provocano e chiacchierano. 1 = normale.
+de=Wie oft Gegner spotten und reden. 1 = normal.
+es=Frecuencia con la que los enemigos provocan y charlan. 1 = normal.
+nb=Hvor ofte fiender håner og prater. 1 = normalt.
+nl=Hoe vaak vijanden treiteren en kletsen. 1 = normaal.
+sv=Hur ofta fiender hånar och pratar. 1 = normalt.
+da=Hvor ofte fjender provokerer og snakker. 1 = normal.
+ru=Как часто враги насмехаются и переговариваются. 1 = обычно.
+uk=Як часто вороги глузують і перемовляються. 1 = типово.
+zh=敌人嘲讽与闲聊的频率。1 = 正常。
+ar=عدد مرات استفزاز الأعداء وثرثرتهم. 1 = عادي.
+
+en=IN HUNTER
+fr=EN CHASSEUR
+it=IN CACCIATORE
+de=IN JÄGER
+es=EN CAZA
+nb=I JEGER
+nl=IN JAGER
+sv=I JÄGARE
+da=I JÆGER
+ru=В «ОХОТНИКЕ»
+uk=У РЕЖИМІ МИСЛИВЕЦЬ
+zh=猎人模式中
+ar=في الصياد
+
+en=Apply these settings in Hunter.
+fr=Applique ces réglages en Chasseur.
+it=Applica queste impostazioni in Cacciatore.
+de=Diese Einstellungen in Jäger anwenden.
+es=Aplica estos ajustes en Caza.
+nb=Bruk disse innstillingene i Jeger.
+nl=Pas deze instellingen toe in Jager.
+sv=Använd inställningarna i Jägare.
+da=Anvend disse indstillinger i Jæger.
+ru=Применять эти настройки в «Охотнике».
+uk=Застосовувати ці налаштування в режимі Мисливець.
+zh=在猎人模式中应用这些设置。
+ar=تطبيق هذه الإعدادات في الصياد.
+
+en=IN INFILTRATION
+fr=EN INFILTRATION
+it=IN INFILTRAZIONE
+de=IN INFILTRATION
+es=EN INFILTRACIÓN
+nb=I INFILTRERING
+nl=IN INFILTRATIE
+sv=I INFILTRATION
+da=I INFILTRATION
+ru=В «ПРОНИКНОВЕНИИ»
+uk=У РЕЖИМІ ПРОНИКНЕННЯ
+zh=渗透模式中
+ar=في التسلل
+
+en=Apply these settings in Infiltration.
+fr=Applique ces réglages en Infiltration.
+it=Applica queste impostazioni in Infiltrazione.
+de=Diese Einstellungen in Infiltration anwenden.
+es=Aplica estos ajustes en Infiltración.
+nb=Bruk disse innstillingene i Infiltrering.
+nl=Pas deze instellingen toe in Infiltratie.
+sv=Använd inställningarna i Infiltration.
+da=Anvend disse indstillinger i Infiltration.
+ru=Применять эти настройки в «Проникновении».
+uk=Застосовувати ці налаштування в режимі Проникнення.
+zh=在渗透模式中应用这些设置。
+ar=تطبيق هذه الإعدادات في التسلل.
