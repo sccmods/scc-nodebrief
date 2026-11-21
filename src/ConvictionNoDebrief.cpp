@@ -1,4 +1,5 @@
-// ConvictionNoDebrief - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC, Conviction_game.exe 1.04).
+// ConvictionNoDebrief - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC, Conviction_game.exe retail 1.04
+// and the Ubisoft Connect 2015 build; addresses in the comments below are retail).
 //
 // Deniable Ops Hunter / Infiltration start-of-match clutter:
 //   * StartVoice: the handler's spoken intro ("You know the drill...", bark HUN_GST / INF_GST).
@@ -48,15 +49,16 @@ namespace {
 // ---------------------------------------------------------------------------------------------
 // Game addresses (Conviction_game.exe, image base 0x400000, no ASLR)
 // ---------------------------------------------------------------------------------------------
-constexpr DWORD MM_Global = 0x0141E8FC;  // AEMatchManager*
-constexpr DWORD VT_HunterMM = 0x00FF2E74;
-constexpr DWORD VT_StealthMM = 0x00FF3414;
+// scc::VA(retail 1.04, Ubisoft Connect 2015): the running build's address, 0 on any other build.
+const DWORD MM_Global = scc::VA(0x0141E8FC, 0x0141F9BC);  // AEMatchManager*
+const DWORD VT_HunterMM = scc::VA(0x00FF2E74, 0x00FF2EAC);
+const DWORD VT_StealthMM = scc::VA(0x00FF3414, 0x00FF344C);
 
-constexpr DWORD VT_FlashHudHunter = 0x011B70E4;
+const DWORD VT_FlashHudHunter = scc::VA(0x011B70E4, 0x011B730C);
 constexpr DWORD SLOT_HudReset = 0xC4;   // void __thiscall(hud)
 constexpr DWORD SLOT_HudGather = 0xD8;  // void __thiscall(hud, DWORD), ret 4
-constexpr DWORD FN_HudReset = 0x00DAFEDC;
-constexpr DWORD FN_HudGather = 0x00DAFB47;
+const DWORD FN_HudReset = scc::VA(0x00DAFEDC, 0x00DAFE52);
+const DWORD FN_HudGather = scc::VA(0x00DAFB47, 0x00DAFABD);
 
 constexpr DWORD HUD_AreaDone = 0x98;      // last completed area id seen (-1 after reset)
 constexpr DWORD HUD_PrevAreaDone = 0x9C;  // previous value; a difference requests the report
@@ -66,11 +68,11 @@ constexpr DWORD HUD_PrevAreaDone = 0x9C;  // previous value; a difference reques
 // for both characters at match start: that is the "HUNTER: ELIMINATE HOSTILES..." banner.
 // Execute (vtable +0x60, void __thiscall(job)) only displays when job+0x38 (Character) is set, then
 // completes the job either way; the hook clears Character for hidden keys so the script runs on unchanged.
-constexpr DWORD VT_JobTutorialDur = 0x00F62754;  // UESEQJobDisplayTutorialWithDuration
-constexpr DWORD VT_JobTutorial = 0x00F626C4;     // UESEQJobDisplayTutorial
+const DWORD VT_JobTutorialDur = scc::VA(0x00F62754, 0x00F6278C);  // UESEQJobDisplayTutorialWithDuration
+const DWORD VT_JobTutorial = scc::VA(0x00F626C4, 0x00F626FC);     // UESEQJobDisplayTutorial
 constexpr DWORD SLOT_JobExecute = 0x60;
-constexpr DWORD FN_TutorialDurExec = 0x004F31FC;  // key FString at +0x3C
-constexpr DWORD FN_TutorialExec = 0x004F300C;     // key FString at +0x54
+const DWORD FN_TutorialDurExec = scc::VA(0x004F31FC, 0x004F3634);  // key FString at +0x3C
+const DWORD FN_TutorialExec = scc::VA(0x004F300C, 0x004F343D);     // key FString at +0x54
 constexpr DWORD JOB_Character = 0x38;
 
 // Handler voice at match start ("You know the drill. Keep it clean, efficient and quiet."): bark family
@@ -78,8 +80,8 @@ constexpr DWORD JOB_Character = 0x38;
 // +0x57C (void __thiscall(mm), plain ret) builds the key and calls +0x4AC (0x5511E2: the first player's
 // bark manager +0x5C). It is a voice bark, so the music / ambience / SFX sliders don't affect it.
 constexpr DWORD SLOT_MMGameStartBark = 0x57C;
-constexpr DWORD FN_HunterGameStartBark = 0x00553AF3;   // "HUN_GST"
-constexpr DWORD FN_StealthGameStartBark = 0x00553D4C;  // "INF_GST"
+const DWORD FN_HunterGameStartBark = scc::VA(0x00553AF3, 0x00554230);   // "HUN_GST"
+const DWORD FN_StealthGameStartBark = scc::VA(0x00553D4C, 0x00554489);  // "INF_GST"
 
 // Voice barks (see notes\hunter-infiltration.md, "Voice barks"). Every bark request goes through
 // UEAIBarkManager vtable +0x5C (0x6C1D67, the only reference is the vtable slot):
@@ -90,17 +92,17 @@ constexpr DWORD FN_StealthGameStartBark = 0x00553D4C;  // "INF_GST"
 // (0x16 Archer, 0x17 Kestrel, 14..19 enemy factions). Handler lines (family COOP HANDLERS: Ben Hansen,
 // Maya Valentina; family GRIMSDOTTIR: Infiltration INF_*) are requested with a player pawn, so they are
 // told apart by key.
-constexpr DWORD VT_BarkManager = 0x01063F54;
+const DWORD VT_BarkManager = scc::VA(0x01063F54, 0x01063FBC);
 constexpr DWORD SLOT_BarkRequest = 0x5C;
-constexpr DWORD FN_BarkRequest = 0x006C1D67;
-constexpr DWORD FN_FStringFree = 0x0040C431;  // void __thiscall(FString*)
-constexpr DWORD FN_StrHash = 0x00416385;      // int __cdecl(const char*): bark state map key
-constexpr DWORD FN_StateFind = 0x0081C129;    // State* __thiscall(map, int* hash)
-constexpr DWORD VA_StateMap = 0x01426844;
-constexpr DWORD FN_GetELI = 0x005817C7;       // EchelonLevelInfo* __cdecl()
-constexpr DWORD FN_GetLevelInfo = 0x00592735;  // ALevelInfo* __cdecl() (FN_GetELI calls it first)
+const DWORD FN_BarkRequest = scc::VA(0x006C1D67, 0x006C211C);
+const DWORD FN_FStringFree = scc::VA(0x0040C431, 0x0040CB0B);  // void __thiscall(FString*)
+const DWORD FN_StrHash = scc::VA(0x00416385, 0x00416F60);      // int __cdecl(const char*): bark state map key
+const DWORD FN_StateFind = scc::VA(0x0081C129, 0x0081C5B0);    // State* __thiscall(map, int* hash)
+const DWORD VA_StateMap = scc::VA(0x01426844, 0x01427904);
+const DWORD FN_GetELI = scc::VA(0x005817C7, 0x00581D3F);       // EchelonLevelInfo* __cdecl()
+const DWORD FN_GetLevelInfo = scc::VA(0x00592735, 0x00592CA9);  // ALevelInfo* __cdecl() (FN_GetELI calls it first)
 constexpr DWORD LI_TimeSeconds = 0x688;
-constexpr DWORD G_NetSession = 0x0142DFC4;     // != 0: networked lockstep session
+const DWORD G_NetSession = scc::VA(0x0142DFC4, 0x0142F084);     // != 0: networked lockstep session
 constexpr DWORD PAWN_BarkClass = 0x6C5;
 constexpr DWORD PAWN_VSLOT_BarkFailed = 0x650;
 constexpr DWORD MGR_StoryPrefix = 0xB8;       // FString, prefixed to AWT_CHAT in story maps
@@ -114,59 +116,74 @@ constexpr DWORD STATE_Delay = 0x14;
 constexpr DWORD ELI_InsultGap = 0x940;
 constexpr DWORD ELI_VoluntaryGap = 0x948;
 
+// hex = the retail 1.04 bytes; ubiHex = the Ubisoft Connect bytes where they differ (call targets and
+// absolute addresses inside the instructions), null when they are the same.
 struct Sig {
     DWORD va;
     const char* hex;
     const char* what;
+    const char* ubiHex = nullptr;
+    const char* Hex() const { return ubiHex && scc::GameBuild() == scc::BUILD_UBI2015 ? ubiHex : hex; }
 };
 
 const Sig kSigs[] = {
     {FN_HudGather, "53 55 56 8B F1 8B 46 38 33 ED 89 6E 28 39 A8 90", "FlashHudHunter::Gather"},
-    {0x00DAFC83, "8B 8F 78 04 00 00 8D 86 98 00 00 00 8B 10 89 08 89 50 04", "Gather: hud+0x98 = mm+0x478, +0x9C = old"},
-    {0x00DAFDA0, "5F 5E 5D 5B C2 04 00", "Gather: ret 4"},
-    {FN_HudReset, "55 8B EC 83 EC 48 56 8B F1 E8 06 AD FF FF 33 C9", "FlashHudHunter::Reset"},
-    {0x00DAFF1B, "8D 86 98 00 00 00 8B 10 83 08 FF 89 50 04", "Reset: hud+0x98 = -1, +0x9C = old"},
-    {0x00DAFF3A, "89 8E B0 00 00 00", "Reset: hud+0xB0 = 0"},
-    {0x00DAFFA4, "C9 C3", "Reset: ret"},
-    {0x00DB0B77, "8B 86 98 00 00 00 3B 86 9C 00 00 00 74 5E", "Update: hud+0x98 vs +0x9C"},
-    {0x00DB0BD9, "C7 86 B0 00 00 00 01 00 00 00", "Update: report request hud+0xB0 = 1"},
+    {scc::VA(0x00DAFC83, 0x00DAFBF9), "8B 8F 78 04 00 00 8D 86 98 00 00 00 8B 10 89 08 89 50 04", "Gather: hud+0x98 = mm+0x478, +0x9C = old"},
+    {scc::VA(0x00DAFDA0, 0x00DAFD16), "5F 5E 5D 5B C2 04 00", "Gather: ret 4"},
+    {FN_HudReset, "55 8B EC 83 EC 48 56 8B F1 E8 06 AD FF FF 33 C9", "FlashHudHunter::Reset",
+     "55 8B EC 83 EC 48 56 8B F1 E8 ED AC FF FF 33 C9"},
+    {scc::VA(0x00DAFF1B, 0x00DAFE91), "8D 86 98 00 00 00 8B 10 83 08 FF 89 50 04", "Reset: hud+0x98 = -1, +0x9C = old"},
+    {scc::VA(0x00DAFF3A, 0x00DAFEB0), "89 8E B0 00 00 00", "Reset: hud+0xB0 = 0"},
+    {scc::VA(0x00DAFFA4, 0x00DAFF1A), "C9 C3", "Reset: ret"},
+    {scc::VA(0x00DB0B77, 0x00DB0AED), "8B 86 98 00 00 00 3B 86 9C 00 00 00 74 5E", "Update: hud+0x98 vs +0x9C"},
+    {scc::VA(0x00DB0BD9, 0x00DB0B4F), "C7 86 B0 00 00 00 01 00 00 00", "Update: report request hud+0xB0 = 1"},
 };
 
 const Sig kTutorialSigs[] = {
     {FN_TutorialDurExec, "55 8B EC 83 EC 18 53 56 57 8B F1 33 FF 39 7E 38 0F 84 94 00 00 00 39 7E 40 74 05 8B 46 3C",
      "DisplayTutorialWithDuration::Execute (+0x38 character, +0x3C key)"},
-    {0x004F32A6, "8B CE E8 98 01 2E 00 5F 5E 5B C9 C3", "DisplayTutorialWithDuration::Execute: complete, ret"},
+    {scc::VA(0x004F32A6, 0x004F36DE), "8B CE E8 98 01 2E 00 5F 5E 5B C9 C3", "DisplayTutorialWithDuration::Execute: complete, ret",
+     "8B CE E8 30 01 2E 00 5F 5E 5B C9 C3"},
     {FN_TutorialExec, "55 8B EC 83 EC 18 53 56 57 8B F1 33 FF 39 7E 38 0F 84 CC 00 00 00 39 7E 58 74 05 8B 46 54",
      "DisplayTutorial::Execute (+0x38 character, +0x54 key)"},
-    {0x004F30EE, "8B CE E8 50 03 2E 00 5F 5E 5B C9 C3", "DisplayTutorial::Execute: complete, ret"},
+    {scc::VA(0x004F30EE, 0x004F351F), "8B CE E8 50 03 2E 00 5F 5E 5B C9 C3", "DisplayTutorial::Execute: complete, ret",
+     "8B CE E8 EF 02 2E 00 5F 5E 5B C9 C3"},
 };
 
 const Sig kVoiceSigs[] = {
     {FN_HunterGameStartBark, "56 57 83 EC 14 8B F1 8B 3E 8B CC 68 24 9C 00 01 E8 69 8A EB FF 8B CE FF 97 AC 04 00 00 5F 5E C3",
-     "HunterMM game-start bark (HUN_GST)"},
+     "HunterMM game-start bark (HUN_GST)",
+     "56 57 83 EC 14 8B F1 8B 3E 8B CC 68 6C 9C 00 01 E8 6E 85 EB FF 8B CE FF 97 AC 04 00 00 5F 5E C3"},
     {FN_StealthGameStartBark, "56 57 83 EC 14 8B F1 8B 3E 8B CC 68 64 9C 00 01 E8 10 88 EB FF 8B CE FF 97 AC 04 00 00 5F 5E C3",
-     "PureStealthMM game-start bark (INF_GST)"},
-    {0x01009C24, "48 55 4E 5F 47 53 54 00", "string HUN_GST"},
-    {0x01009C64, "49 4E 46 5F 47 53 54 00", "string INF_GST"},
+     "PureStealthMM game-start bark (INF_GST)",
+     "56 57 83 EC 14 8B F1 8B 3E 8B CC 68 AC 9C 00 01 E8 15 83 EB FF 8B CE FF 97 AC 04 00 00 5F 5E C3"},
+    {scc::VA(0x01009C24, 0x01009C6C), "48 55 4E 5F 47 53 54 00", "string HUN_GST"},
+    {scc::VA(0x01009C64, 0x01009CAC), "49 4E 46 5F 47 53 54 00", "string INF_GST"},
 };
 
 const Sig kBarkSigs[] = {
     {FN_BarkRequest, "55 8B EC 83 EC 54 53 56 8B 75 08 85 F6 57 8B F9 0F 84 10 01 00 00", "BarkManager::Request"},
-    {0x006C1E68,
+    {scc::VA(0x006C1E68, 0x006C221D),
      "51 8B C4 81 20 00 00 F8 FF 8B 08 FF 75 28 81 E1 FF FF 07 00 89 08 8B 06 53 8D 4D 0C 51 8B CE FF 90 50 06 00 00 "
      "8D 4D 0C E8 9C A5 D4 FF 33 C0 5F 5E 5B C9 C2 24 00",
-     "Request: bark failed (+0x650), free key, ret 0x24"},
-    {0x006C1FBD, "8A 86 C5 06 00 00 3C 16 74 08 3C 17", "Request: pawn+0x6C5 bark class"},
-    {0x006C2108, "50 E8 77 42 D5 FF 59 89 45 08 8D 45 08 50 B9 44 68 42 01 E8 09 A0 15 00", "Request: state lookup"},
-    {0x006C1B2D, "8B 43 2C F3 0F 10 80 88 06 00 00 F3 0F 5C 46 30 F3 0F 10 4E 14 0F 2F C8 77 DF", "state Delay check"},
-    {0x006C326C, "8B 46 34 33 45 5C F3 0F 11 46 14", "barks.xml parser: State Delay at +0x14"},
+     "Request: bark failed (+0x650), free key, ret 0x24",
+     "51 8B C4 81 20 00 00 F8 FF 8B 08 FF 75 28 81 E1 FF FF 07 00 89 08 8B 06 53 8D 4D 0C 51 8B CE FF 90 50 06 00 00 "
+     "8D 4D 0C E8 C1 A8 D4 FF 33 C0 5F 5E 5B C9 C2 24 00"},
+    {scc::VA(0x006C1FBD, 0x006C2372), "8A 86 C5 06 00 00 3C 16 74 08 3C 17", "Request: pawn+0x6C5 bark class"},
+    {scc::VA(0x006C2108, 0x006C24BD), "50 E8 77 42 D5 FF 59 89 45 08 8D 45 08 50 B9 44 68 42 01 E8 09 A0 15 00", "Request: state lookup",
+     "50 E8 9D 4A D5 FF 59 89 45 08 8D 45 08 50 B9 04 79 42 01 E8 DB A0 15 00"},
+    {scc::VA(0x006C1B2D, 0x006C1EE2), "8B 43 2C F3 0F 10 80 88 06 00 00 F3 0F 5C 46 30 F3 0F 10 4E 14 0F 2F C8 77 DF", "state Delay check"},
+    {scc::VA(0x006C326C, 0x006C3621), "8B 46 34 33 45 5C F3 0F 11 46 14", "barks.xml parser: State Delay at +0x14"},
     {FN_StrHash, "56 8B 74 24 08 0F B6 06 57 33 FF EB", "state key hash"},
     {FN_StateFind, "8B 41 14 85 C0 56 74 29 8B 54 24 08 8B 12 8B 71 10", "state map find"},
-    {FN_GetELI, "E8 69 0F 01 00 85 C0 74 07 8B 80 B8 11 00 00 C3", "EchelonLevelInfo accessor"},
-    {FN_GetLevelInfo, "E8 29 05 20 00 85 C0 74 0C 8B 10 8B C8 FF 92 04 01 00 00", "GetLevelInfo"},
+    {FN_GetELI, "E8 69 0F 01 00 85 C0 74 07 8B 80 B8 11 00 00 C3", "EchelonLevelInfo accessor",
+     "E8 65 0F 01 00 85 C0 74 07 8B 80 B8 11 00 00 C3"},
+    {FN_GetLevelInfo, "E8 29 05 20 00 85 C0 74 0C 8B 10 8B C8 FF 92 04 01 00 00", "GetLevelInfo",
+     "E8 1E 02 20 00 85 C0 74 0C 8B 10 8B C8 FF 92 04 01 00 00"},
     {FN_FStringFree, "56 8B F1 33 C0 39 46 08 89 46 04", "FString free"},
-    {0x0058A301, "D9 86 3C 09 00 00 F3 0F 10 86 40 09 00 00 F3 0F 58 05 64 3F", "FIG_INSULT timer (+0x93C, +0x940)"},
-    {0x0058A6E1, "D9 86 48 09 00 00 51 51 D9 5C 24 04 D9 86 44 09 00 00", "unprompted line timer (+0x944, +0x948)"},
+    {scc::VA(0x0058A301, 0x0058A81B), "D9 86 3C 09 00 00 F3 0F 10 86 40 09 00 00 F3 0F 58 05 64 3F", "FIG_INSULT timer (+0x93C, +0x940)",
+     "D9 86 3C 09 00 00 F3 0F 10 86 40 09 00 00 F3 0F 58 05 88 EB"},
+    {scc::VA(0x0058A6E1, 0x0058ABFB), "D9 86 48 09 00 00 51 51 D9 5C 24 04 D9 86 44 09 00 00", "unprompted line timer (+0x944, +0x948)"},
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -742,7 +759,7 @@ bool PatchSlot(DWORD vt, DWORD slot, DWORD expected, void* repl) {
 bool SigsOk(const Sig* sigs, size_t n) {
     bool ok = true;
     for (size_t i = 0; i < n; ++i) {
-        if (!CheckBytes(sigs[i].va, sigs[i].hex)) {
+        if (!CheckBytes(sigs[i].va, sigs[i].Hex())) {
             Log("Signature mismatch at %08lX (%s)", sigs[i].va, sigs[i].what);
             ok = false;
         }
@@ -845,6 +862,11 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
         g_log = OpenLog(g_dir, "ConvictionNoDebrief");
     }
     LogConfig("ConvictionNoDebrief loaded");
+    Log("Game build: %s", scc::BuildName(scc::GameBuild()));
+    if (scc::GameBuild() == scc::BUILD_UNKNOWN) {
+        Log("Not available on this Conviction_game.exe build (%s); disabled", scc::BuildName(scc::GameBuild()));
+        return TRUE;
+    }
     if (GetModuleHandleA(nullptr) != reinterpret_cast<HMODULE>(0x400000)) {
         Log("Unexpected image base; disabled");
         return TRUE;
