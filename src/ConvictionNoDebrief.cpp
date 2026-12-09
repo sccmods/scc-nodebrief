@@ -223,7 +223,7 @@ void LoadConfig() {
     g_cfg.commandVoices = GetPrivateProfileIntA("MAIN", "CommandVoices", 1, g_ini) != 0;
     g_cfg.agentVoices = GetPrivateProfileIntA("MAIN", "ArcherKestrelVoices", 1, g_ini) != 0;
     char buf[64];
-    GetPrivateProfileStringA("MAIN", "EnemyBarkFrequency", "1.0", buf, sizeof(buf), g_ini);
+    GetPrivateProfileStringA("MAIN", "EnemyBarkFrequency", "0.5", buf, sizeof(buf), g_ini);
     float f = static_cast<float>(atof(buf));
     g_cfg.enemyBarkFrequency = f < 0.0f ? 0.0f : f > 10.0f ? 10.0f : f;
     GetPrivateProfileStringA("MAIN", "EnemyBarkKeys", "FIG_INSULT,FIG_ULKP,PCOM_GENSS,PCO_LFS_A,FIG_READY,AWT_CHAT",
