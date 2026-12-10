@@ -123,7 +123,7 @@ struct Sig {
     const char* hex;
     const char* what;
     const char* ubiHex = nullptr;
-    const char* Hex() const { return ubiHex && scc::GameBuild() == scc::BUILD_UBI2015 ? ubiHex : hex; }
+    const char* Hex() const { return ubiHex && scc::UbiLayout() ? ubiHex : hex; }
 };
 
 const Sig kSigs[] = {
@@ -742,6 +742,7 @@ int __fastcall Hook_BarkRequest(BYTE* mgr, void* edx, BYTE* pawn, FStr key, int 
 // Install
 // ---------------------------------------------------------------------------------------------
 bool PatchSlot(DWORD vt, DWORD slot, DWORD expected, void* repl) {
+    if (!vt || !expected) return false;
     scc::PatchLock lock;
     auto p = reinterpret_cast<DWORD*>(vt + slot);
     if (*p != expected) {
@@ -767,7 +768,7 @@ bool SigsOk(const Sig* sigs, size_t n) {
     return ok;
 }
 
-DWORD Slot(DWORD vt, DWORD slot) { return *reinterpret_cast<DWORD*>(vt + slot); }
+DWORD Slot(DWORD vt, DWORD slot) { return vt ? *reinterpret_cast<DWORD*>(vt + slot) : 0; }
 
 // Report panel part.
 bool InstallReports() {
